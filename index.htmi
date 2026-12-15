@@ -4,25 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ระบบบันทึกรายรับ-รายจ่าย | Income & Expense Tracker</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Google Fonts: Prompt -->
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
-            font-family: 'Prompt', sans-serif;
-            background-color: #090d16;
-            color: #e2e8f0;
-        }
-        /* Custom Scrollbar */
+        body { font-family: 'Prompt', sans-serif; background-color: #090d16; color: #e2e8f0; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-[#060913] via-[#0b132b] to-[#090d16]">
@@ -31,12 +21,12 @@
         <!-- Header -->
         <header class="flex flex-col md:flex-row justify-between items-center mb-8 pb-4 border-b border-blue-900/50 gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 text-2xl shadow-lg shadow-blue-900/20">
+                <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 text-2xl shadow-lg">
                     <i class="fa-solid fa-wallet"></i>
                 </div>
                 <div>
                     <h1 class="text-2xl font-bold text-white tracking-wide">ระบบบันทึกรายรับ-รายจ่าย</h1>
-                    <p class="text-xs text-blue-300/80">จัดการการเงินส่วนบุคคล & สรุปผลอัตโนมัติ</p>
+                    <p class="text-xs text-blue-300/80">เว็บแอปพลิเคชันคำนวณและสรุปผลทางการเงิน</p>
                 </div>
             </div>
             <div class="flex gap-2">
@@ -51,64 +41,50 @@
 
         <!-- Summary Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <!-- Balance -->
-            <div class="bg-[#0f172a]/90 border border-blue-800/50 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="bg-[#0f172a]/90 border border-blue-800/50 rounded-2xl p-6 shadow-xl">
                 <div class="flex justify-between items-start">
                     <div>
-                        <p class="text-sm text-slate-400 mb-1">ยอดคงเหลือสุทธิ (Balance)</p>
+                        <p class="text-sm text-slate-400 mb-1">ยอดคงเหลือสุทธิ</p>
                         <h2 id="total-balance" class="text-3xl font-bold text-white">฿0.00</h2>
                     </div>
-                    <div class="p-3 bg-blue-500/10 rounded-xl text-blue-400">
-                        <i class="fa-solid fa-scale-balanced text-xl"></i>
-                    </div>
+                    <div class="p-3 bg-blue-500/10 rounded-xl text-blue-400"><i class="fa-solid fa-scale-balanced text-xl"></i></div>
                 </div>
                 <p id="balance-status" class="text-xs mt-3 text-blue-400">สถานะการเงินปกติ</p>
             </div>
 
-            <!-- Total Income -->
             <div class="bg-[#0f172a]/90 border border-emerald-900/40 rounded-2xl p-6 shadow-xl">
                 <div class="flex justify-between items-start">
                     <div>
-                        <p class="text-sm text-slate-400 mb-1">รายรับทั้งหมด (Income)</p>
+                        <p class="text-sm text-slate-400 mb-1">รายรับทั้งหมด</p>
                         <h2 id="total-income" class="text-3xl font-bold text-emerald-400">+฿0.00</h2>
                     </div>
-                    <div class="p-3 bg-emerald-500/10 rounded-xl text-emerald-400">
-                        <i class="fa-solid fa-arrow-trend-up text-xl"></i>
-                    </div>
+                    <div class="p-3 bg-emerald-500/10 rounded-xl text-emerald-400"><i class="fa-solid fa-arrow-trend-up text-xl"></i></div>
                 </div>
                 <p class="text-xs mt-3 text-slate-400">รวมรายการรายรับสะสม</p>
             </div>
 
-            <!-- Total Expense -->
             <div class="bg-[#0f172a]/90 border border-rose-900/40 rounded-2xl p-6 shadow-xl">
                 <div class="flex justify-between items-start">
                     <div>
-                        <p class="text-sm text-slate-400 mb-1">รายจ่ายทั้งหมด (Expense)</p>
+                        <p class="text-sm text-slate-400 mb-1">รายจ่ายทั้งหมด</p>
                         <h2 id="total-expense" class="text-3xl font-bold text-rose-400">-฿0.00</h2>
                     </div>
-                    <div class="p-3 bg-rose-500/10 rounded-xl text-rose-400">
-                        <i class="fa-solid fa-arrow-trend-down text-xl"></i>
-                    </div>
+                    <div class="p-3 bg-rose-500/10 rounded-xl text-rose-400"><i class="fa-solid fa-arrow-trend-down text-xl"></i></div>
                 </div>
                 <p class="text-xs mt-3 text-slate-400">รวมรายการค่าใช้จ่ายสะสม</p>
             </div>
         </div>
 
-        <!-- Main Content Grid -->
+        <!-- Main Content -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
-            <!-- Left Column: Form & Chart (5 cols) -->
             <div class="lg:col-span-5 space-y-6">
-                <!-- Transaction Form -->
+                <!-- Form -->
                 <div class="bg-[#0f172a]/90 border border-blue-900/50 rounded-2xl p-6 shadow-xl">
                     <h3 id="form-title" class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-circle-plus text-blue-400"></i> เพิ่มรายการใหม่
                     </h3>
-                    
                     <form id="transaction-form" class="space-y-4">
                         <input type="hidden" id="edit-id" value="">
-                        
-                        <!-- Type Toggle -->
                         <div class="grid grid-cols-2 gap-3 p-1 bg-[#060913] rounded-xl border border-slate-800">
                             <label class="cursor-pointer">
                                 <input type="radio" name="type" value="income" class="peer hidden" onchange="updateCategories()">
@@ -126,42 +102,33 @@
 
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">ชื่อรายการ</label>
-                            <input type="text" id="title" required placeholder="เช่น ค่าอาหารกลางวัน, เงินเดือน..." 
-                                class="w-full px-4 py-2.5 bg-[#060913] border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500">
+                            <input type="text" id="title" required placeholder="เช่น ค่าอาหาร, เงินเดือน..." class="w-full px-4 py-2.5 bg-[#060913] border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500">
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs text-slate-400 mb-1">จำนวนเงิน (บาท)</label>
-                                <input type="number" id="amount" step="0.01" min="0.01" required placeholder="0.00" 
-                                    class="w-full px-4 py-2.5 bg-[#060913] border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500">
+                                <input type="number" id="amount" step="0.01" min="0.01" required placeholder="0.00" class="w-full px-4 py-2.5 bg-[#060913] border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500">
                             </div>
                             <div>
                                 <label class="block text-xs text-slate-400 mb-1">วันที่</label>
-                                <input type="date" id="date" required 
-                                    class="w-full px-4 py-2.5 bg-[#060913] border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500">
+                                <input type="date" id="date" required class="w-full px-4 py-2.5 bg-[#060913] border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500">
                             </div>
                         </div>
 
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">หมวดหมู่</label>
-                            <select id="category" class="w-full px-4 py-2.5 bg-[#060913] border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500">
-                                <!-- Options populated by JS -->
-                            </select>
+                            <select id="category" class="w-full px-4 py-2.5 bg-[#060913] border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-blue-500"></select>
                         </div>
 
                         <div class="flex gap-2 pt-2">
-                            <button type="submit" id="submit-btn" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-xl text-sm shadow-lg shadow-blue-600/30 transition">
-                                บันทึกรายการ
-                            </button>
-                            <button type="button" id="cancel-edit-btn" onclick="cancelEdit()" class="hidden px-4 py-3 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl text-sm transition">
-                                ยกเลิก
-                            </button>
+                            <button type="submit" id="submit-btn" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-xl text-sm shadow-lg transition">บันทึกรายการ</button>
+                            <button type="button" id="cancel-edit-btn" onclick="cancelEdit()" class="hidden px-4 py-3 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl text-sm transition">ยกเลิก</button>
                         </div>
                     </form>
                 </div>
 
-                <!-- Expense Chart -->
+                <!-- Chart -->
                 <div class="bg-[#0f172a]/90 border border-blue-900/50 rounded-2xl p-6 shadow-xl">
                     <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-chart-pie text-blue-400"></i> สัดส่วนรายจ่ายตามหมวดหมู่
@@ -173,73 +140,56 @@
                 </div>
             </div>
 
-            <!-- Right Column: Transaction History (7 cols) -->
+            <!-- Transaction List -->
             <div class="lg:col-span-7">
                 <div class="bg-[#0f172a]/90 border border-blue-900/50 rounded-2xl p-6 shadow-xl h-full flex flex-col">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
                         <h3 class="text-lg font-semibold text-white flex items-center gap-2">
                             <i class="fa-solid fa-clock-rotate-left text-blue-400"></i> ประวัติรายการล่าสุด
                         </h3>
-                        
-                        <!-- Filter & Search -->
                         <div class="flex flex-wrap gap-2 w-full sm:w-auto">
                             <select id="filter-type" onchange="renderTransactions()" class="px-3 py-1.5 bg-[#060913] border border-slate-700 rounded-lg text-xs text-slate-300 focus:outline-none focus:border-blue-500">
                                 <option value="all">ทั้งหมด</option>
                                 <option value="income">เฉพาะรายรับ</option>
                                 <option value="expense">เฉพาะรายจ่าย</option>
                             </select>
-                            <input type="text" id="search-input" onkeyup="renderTransactions()" placeholder="ค้นหารายการ..." 
-                                class="px-3 py-1.5 bg-[#060913] border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500 flex-1 sm:w-44">
+                            <input type="text" id="search-input" onkeyup="renderTransactions()" placeholder="ค้นหารายการ..." class="px-3 py-1.5 bg-[#060913] border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500 flex-1 sm:w-44">
                         </div>
                     </div>
-
-                    <!-- List Container -->
-                    <div id="transaction-list" class="space-y-3 overflow-y-auto max-h-[620px] pr-1 flex-1">
-                        <!-- Items injected by JS -->
-                    </div>
+                    <div id="transaction-list" class="space-y-3 overflow-y-auto max-h-[620px] pr-1 flex-1"></div>
                 </div>
             </div>
-
         </div>
     </div>
 
-    <!-- Footer / Credit -->
     <footer class="border-t border-blue-900/40 bg-[#060913]/80 py-4 mt-12">
         <div class="container mx-auto px-4 text-center text-xs text-slate-400">
-            <p>พัฒนาโดย <span class="text-blue-400 font-medium">นาย อรรณพ ลาลำโกน</span> (ปวช.2/2 แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล)</p>
+            <p>พัฒนาโดย <span class="text-blue-400 font-medium">นาย อรรณพ ลาลำโกน</span> | ปวช.2/2 แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</p>
         </div>
     </footer>
 
     <script>
-        // Categories Configuration
         const categories = {
             income: ['เงินเดือน / ค่าจ้าง', 'โบนัส / ค่าคอมมิชชั่น', 'ขายสินค้า / รายได้เสริม', 'เงินออม / ดอกเบี้ย', 'อื่นๆ'],
             expense: ['อาหารและเครื่องดื่ม', 'เดินทาง / น้ำมันรถ', 'ที่พัก / ค่าน้ำ-ค่าไฟ', 'ช้อปปิ้ง / ของใช้', 'บันเทิง / เกม', 'สุขภาพ / การศึกษา', 'อื่นๆ']
         };
 
-        let transactions = JSON.parse(localStorage.getItem('transactions_v2')) || [];
+        let transactions = JSON.parse(localStorage.getItem('github_expense_tracker')) || [];
         let chartInstance = null;
 
-        // Initialize App
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('date').valueAsDate = new Date();
             updateCategories();
             updateApp();
         });
 
-        // Update Category Dropdown based on Type
         function updateCategories() {
             const type = document.querySelector('input[name="type"]:checked').value;
-            const categorySelect = document.getElementById('category');
-            categorySelect.innerHTML = categories[type]
-                .map(cat => `<option value="${cat}">${cat}</option>`)
-                .join('');
+            document.getElementById('category').innerHTML = categories[type].map(cat => `<option value="${cat}">${cat}</option>`).join('');
         }
 
-        // Form Submit Handler (Add or Update)
         document.getElementById('transaction-form').addEventListener('submit', function(e) {
             e.preventDefault();
-
             const editId = document.getElementById('edit-id').value;
             const type = document.querySelector('input[name="type"]:checked').value;
             const title = document.getElementById('title').value.trim();
@@ -250,23 +200,11 @@
             if (!title || isNaN(amount) || amount <= 0) return;
 
             if (editId) {
-                // Update existing
                 const index = transactions.findIndex(t => t.id === Number(editId));
-                if (index !== -1) {
-                    transactions[index] = { id: Number(editId), type, title, amount, date, category };
-                }
+                if (index !== -1) transactions[index] = { id: Number(editId), type, title, amount, date, category };
                 cancelEdit();
             } else {
-                // Add new
-                const newTransaction = {
-                    id: Date.now(),
-                    type,
-                    title,
-                    amount,
-                    date,
-                    category
-                };
-                transactions.unshift(newTransaction);
+                transactions.unshift({ id: Date.now(), type, title, amount, date, category });
             }
 
             saveData();
@@ -277,15 +215,12 @@
             updateCategories();
         });
 
-        // Edit Transaction
         function editTransaction(id) {
             const item = transactions.find(t => t.id === id);
             if (!item) return;
-
             document.getElementById('edit-id').value = item.id;
             document.querySelector(`input[name="type"][value="${item.type}"]`).checked = true;
             updateCategories();
-            
             document.getElementById('title').value = item.title;
             document.getElementById('amount').value = item.amount;
             document.getElementById('date').value = item.date;
@@ -294,11 +229,9 @@
             document.getElementById('form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-400"></i> แก้ไขรายการ';
             document.getElementById('submit-btn').textContent = 'บันทึกการแก้ไข';
             document.getElementById('submit-btn').classList.replace('bg-blue-600', 'bg-amber-600');
-            document.getElementById('submit-btn').classList.replace('hover:bg-blue-500', 'hover:bg-amber-500');
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
         }
 
-        // Cancel Edit
         function cancelEdit() {
             document.getElementById('edit-id').value = '';
             document.getElementById('transaction-form').reset();
@@ -309,11 +242,9 @@
             document.getElementById('form-title').innerHTML = '<i class="fa-solid fa-circle-plus text-blue-400"></i> เพิ่มรายการใหม่';
             document.getElementById('submit-btn').textContent = 'บันทึกรายการ';
             document.getElementById('submit-btn').classList.replace('bg-amber-600', 'bg-blue-600');
-            document.getElementById('submit-btn').classList.replace('hover:bg-amber-500', 'hover:bg-blue-500');
             document.getElementById('cancel-edit-btn').classList.add('hidden');
         }
 
-        // Delete Transaction
         function deleteTransaction(id) {
             if (confirm('ต้องการลบรายการนี้ใช่หรือไม่?')) {
                 transactions = transactions.filter(t => t.id !== id);
@@ -322,43 +253,32 @@
             }
         }
 
-        // Clear All Data
         function clearAllData() {
             if (transactions.length === 0) return;
-            if (confirm('คำเตือน: ข้อมูลรายรับ-รายจ่ายทั้งหมดจะถูกลบถาวร ยืนยันหรือไม่?')) {
+            if (confirm('ยืนยันการล้างข้อมูลทั้งหมด?')) {
                 transactions = [];
                 saveData();
                 updateApp();
             }
         }
 
-        // Save to LocalStorage
         function saveData() {
-            localStorage.setItem('transactions_v2', JSON.stringify(transactions));
+            localStorage.setItem('github_expense_tracker', JSON.stringify(transactions));
         }
 
-        // Update UI Components
         function updateApp() {
             updateSummary();
             renderTransactions();
             updateChart();
         }
 
-        // Format Currency
         function formatMoney(num) {
             return num.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
-        // Update Summary Cards
         function updateSummary() {
-            const income = transactions
-                .filter(t => t.type === 'income')
-                .reduce((sum, t) => sum + t.amount, 0);
-
-            const expense = transactions
-                .filter(t => t.type === 'expense')
-                .reduce((sum, t) => sum + t.amount, 0);
-
+            const income = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+            const expense = transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
             const balance = income - expense;
 
             document.getElementById('total-income').textContent = `+฿${formatMoney(income)}`;
@@ -367,10 +287,10 @@
 
             const statusEl = document.getElementById('balance-status');
             if (balance > 0) {
-                statusEl.textContent = 'ยอดเงินคงเหลือเป็นบวก เยี่ยมมาก!';
+                statusEl.textContent = 'ยอดเงินคงเหลือเป็นบวก';
                 statusEl.className = 'text-xs mt-3 text-emerald-400';
             } else if (balance < 0) {
-                statusEl.textContent = 'รายจ่ายมากกว่ารายรับ ควรระวังการใช้จ่าย';
+                statusEl.textContent = 'รายจ่ายมากกว่ารายรับ';
                 statusEl.className = 'text-xs mt-3 text-rose-400';
             } else {
                 statusEl.textContent = 'สถานะการเงินสมดุล';
@@ -378,27 +298,17 @@
             }
         }
 
-        // Render Transaction List
         function renderTransactions() {
             const listEl = document.getElementById('transaction-list');
             const filterType = document.getElementById('filter-type').value;
             const searchQuery = document.getElementById('search-input').value.toLowerCase();
 
-            // Sort by date descending
-            const sorted = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-            const filtered = sorted.filter(t => {
-                const matchType = filterType === 'all' || t.type === filterType;
-                const matchSearch = t.title.toLowerCase().includes(searchQuery) || t.category.toLowerCase().includes(searchQuery);
-                return matchType && matchSearch;
-            });
+            const filtered = [...transactions]
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .filter(t => (filterType === 'all' || t.type === filterType) && (t.title.toLowerCase().includes(searchQuery) || t.category.toLowerCase().includes(searchQuery)));
 
             if (filtered.length === 0) {
-                listEl.innerHTML = `
-                    <div class="text-center py-12 text-slate-500">
-                        <i class="fa-solid fa-folder-open text-4xl mb-3 opacity-50"></i>
-                        <p class="text-sm">ไม่พบรายการข้อมูล</p>
-                    </div>`;
+                listEl.innerHTML = `<div class="text-center py-12 text-slate-500"><i class="fa-solid fa-folder-open text-4xl mb-3 opacity-50"></i><p class="text-sm">ไม่พบรายการข้อมูล</p></div>`;
                 return;
             }
 
@@ -406,7 +316,6 @@
                 const isIncome = t.type === 'income';
                 const badgeColor = isIncome ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border-rose-500/20';
                 const amountColor = isIncome ? 'text-emerald-400' : 'text-rose-400';
-                const sign = isIncome ? '+' : '-';
                 const formattedDate = new Date(t.date).toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
 
                 return `
@@ -424,27 +333,20 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-3 shrink-0 ml-2">
-                            <span class="font-semibold text-sm ${amountColor}">${sign}฿${formatMoney(t.amount)}</span>
+                            <span class="font-semibold text-sm ${amountColor}">${isIncome ? '+' : '-'}฿${formatMoney(t.amount)}</span>
                             <div class="flex gap-1 opacity-80 sm:opacity-0 group-hover:opacity-100 transition">
-                                <button onclick="editTransaction(${t.id})" title="แก้ไข" class="p-1.5 text-slate-400 hover:text-amber-400 transition">
-                                    <i class="fa-solid fa-pen text-xs"></i>
-                                </button>
-                                <button onclick="deleteTransaction(${t.id})" title="ลบ" class="p-1.5 text-slate-400 hover:text-rose-400 transition">
-                                    <i class="fa-solid fa-trash text-xs"></i>
-                                </button>
+                                <button onclick="editTransaction(${t.id})" class="p-1.5 text-slate-400 hover:text-amber-400"><i class="fa-solid fa-pen text-xs"></i></button>
+                                <button onclick="deleteTransaction(${t.id})" class="p-1.5 text-slate-400 hover:text-rose-400"><i class="fa-solid fa-trash text-xs"></i></button>
                             </div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }).join('');
         }
 
-        // Update Chart.js
         function updateChart() {
             const ctx = document.getElementById('expenseChart').getContext('2d');
             const noDataEl = document.getElementById('no-chart-data');
             const canvasEl = document.getElementById('expenseChart');
-
             const expenses = transactions.filter(t => t.type === 'expense');
 
             if (expenses.length === 0) {
@@ -461,23 +363,15 @@
                 return acc;
             }, {});
 
-            const labels = Object.keys(grouped);
-            const data = Object.values(grouped);
-
-            if (chartInstance) {
-                chartInstance.destroy();
-            }
+            if (chartInstance) chartInstance.destroy();
 
             chartInstance = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
-                    labels: labels,
+                    labels: Object.keys(grouped),
                     datasets: [{
-                        data: data,
-                        backgroundColor: [
-                            '#3b82f6', '#ef4444', '#10b981', '#f59e0b', 
-                            '#8b5cf6', '#ec4899', '#06b6d4'
-                        ],
+                        data: Object.values(grouped),
+                        backgroundColor: ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'],
                         borderColor: '#0f172a',
                         borderWidth: 2
                     }]
@@ -485,44 +379,23 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'right',
-                            labels: {
-                                color: '#cbd5e1',
-                                font: { family: 'Prompt', size: 11 },
-                                boxWidth: 12
-                            }
-                        }
-                    },
+                    plugins: { legend: { position: 'right', labels: { color: '#cbd5e1', font: { family: 'Prompt', size: 11 }, boxWidth: 12 } } },
                     cutout: '65%'
                 }
             });
         }
 
-        // Export Data to CSV (with UTF-8 BOM for Thai language in Excel)
         function exportToCSV() {
-            if (transactions.length === 0) {
-                alert('ไม่มีข้อมูลสำหรับส่งออก');
-                return;
-            }
-
+            if (transactions.length === 0) return alert('ไม่มีข้อมูลสำหรับส่งออก');
             let csvContent = "\uFEFFวันที่,ประเภท,หมวดหมู่,รายการ,จำนวนเงิน (บาท)\n";
-            
             transactions.forEach(t => {
-                const typeText = t.type === 'income' ? 'รายรับ' : 'รายจ่าย';
-                const cleanTitle = `"${t.title.replace(/"/g, '""')}"`;
-                csvContent += `${t.date},${typeText},${t.category},${cleanTitle},${t.amount}\n`;
+                csvContent += `${t.date},${t.type === 'income' ? 'รายรับ' : 'รายจ่าย'},${t.category},"${t.title.replace(/"/g, '""')}",${t.amount}\n`;
             });
-
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
-            link.setAttribute("href", url);
-            link.setAttribute("download", `รายรับรายจ่าย_${new Date().toISOString().slice(0,10)}.csv`);
-            document.body.appendChild(link);
+            link.href = URL.createObjectURL(blob);
+            link.download = `รายรับรายจ่าย_${new Date().toISOString().slice(0,10)}.csv`;
             link.click();
-            document.body.removeChild(link);
         }
     </script>
 </body>
