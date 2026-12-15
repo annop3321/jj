@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>MY MONEY — Finance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span>MY<span class="brand-blue">MONEY</span><small>PERSONAL FINANCE</small></span></a>
+      <div class="side-label">เมนูหลัก</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> ภาพรวม</a>
+      <a class="nav-item" href="#transactions"><span>↕</span> รายการทั้งหมด</a>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><div class="tip-icon">✦</div><b>จัดการเงินให้ดีขึ้น</b><p>บันทึกรายรับรายจ่ายเป็นประจำ เพื่อเห็นภาพการเงินของคุณชัดเจนขึ้น</p></div>
+        <div class="local-note"><span class="status-dot"></span> บันทึกข้อมูลในอุปกรณ์นี้</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">PERSONAL FINANCE</div><h1>ภาพรวมการเงิน</h1><p class="muted">จัดการเงินของคุณได้ง่าย ๆ ในที่เดียว</p></div>
+        <div class="top-actions"><span class="today" id="today"></span><button class="primary-btn" id="openModal"><span>＋</span> เพิ่มรายการ</button></div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="summary-card balance-card"><div class="card-top"><span>ยอดเงินคงเหลือ</span><span class="icon-bubble">◈</span></div><div class="amount" id="balance">฿0.00</div><div class="card-foot"><span class="mini-pill">● ยอดสุทธิทั้งหมด</span><span class="muted small">THB</span></div><div class="glow"></div></article>
+        <article class="summary-card"><div class="card-top"><span>รายรับทั้งหมด</span><span class="icon-bubble green">↙</span></div><div class="amount green-text" id="income">฿0.00</div><div class="card-foot"><span class="muted small">รายรับที่บันทึกไว้</span><span class="trend green-text">＋ รับเข้า</span></div></article>
+        <article class="summary-card"><div class="card-top"><span>รายจ่ายทั้งหมด</span><span class="icon-bubble red">↗</span></div><div class="amount red-text" id="expense">฿0.00</div><div class="card-foot"><span class="muted small">รายจ่ายที่บันทึกไว้</span><span class="trend red-text">－ จ่ายออก</span></div></article>
+        <article class="summary-card"><div class="card-top"><span>รายการทั้งหมด</span><span class="icon-bubble purple">≡</span></div><div class="amount" id="count">0</div><div class="card-foot"><span class="muted small">จำนวนธุรกรรม</span><span class="trend">รายการ</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h2>สรุปรายรับ-รายจ่าย</h2><p class="muted">เปรียบเทียบข้อมูลรายเดือน</p></div><select id="chartYear" aria-label="เลือกปี"></select></div>
+          <div class="chart-legend"><span><i class="legend-dot income-dot"></i> รายรับ</span><span><i class="legend-dot expense-dot"></i> รายจ่าย</span></div>
+          <div class="chart-wrap"><canvas id="financeChart" aria-label="กราฟรายรับและรายจ่ายรายเดือน"></canvas></div>
+        </article>
+        <article class="panel category-panel">
+          <div class="panel-heading"><div><h2>สัดส่วนรายจ่าย</h2><p class="muted">แยกตามหมวดหมู่</p></div><span class="period-tag">ทั้งหมด</span></div>
+          <div id="categoryList" class="category-list"><div class="empty-state">ยังไม่มีข้อมูลรายจ่าย</div></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transaction-heading"><div><h2>รายการล่าสุด</h2><p class="muted">ประวัติรายรับและรายจ่ายของคุณ</p></div><button class="ghost-btn" id="exportCsv">⇩ ส่งออก CSV</button></div>
+        <div class="filters"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ค้นหารายการ..."></label><select id="typeFilter"><option value="all">ทุกประเภท</option><option value="income">รายรับ</option><option value="expense">รายจ่าย</option></select><select id="monthFilter"><option value="all">ทุกเดือน</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>รายการ</th><th>หมวดหมู่</th><th>วันที่</th><th>ประเภท</th><th class="align-right">จำนวนเงิน</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table><div class="empty-state hidden" id="noResults">ไม่พบรายการที่ค้นหา</div></div>
+        <div class="table-footer"><span id="resultCount">แสดง 0 รายการ</span><button class="text-btn" id="clearFilters">ล้างตัวกรอง</button></div>
+      </section>
+      <footer>MY MONEY <span>•</span> จัดการการเงินอย่างมีระบบ</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="eyebrow">TRANSACTION</div><h2 id="modalTitle">เพิ่มรายการใหม่</h2></div><button class="close-btn" id="closeModal" aria-label="ปิด">×</button></div>
+      <form id="transactionForm">
+        <input type="hidden" id="editId">
+        <label class="field-label">ประเภทรายการ</label>
+        <div class="type-switch"><button type="button" class="type-option selected" data-type="expense">－ รายจ่าย</button><button type="button" class="type-option" data-type="income">＋ รายรับ</button></div>
+        <input type="hidden" id="entryType" value="expense">
+        <label class="field-label" for="entryTitle">ชื่อรายการ</label><input class="field" id="entryTitle" maxlength="70" placeholder="เช่น ค่าอาหาร, เงินเดือน" required>
+        <div class="form-row"><div><label class="field-label" for="entryAmount">จำนวนเงิน (บาท)</label><input class="field" id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div><label class="field-label" for="entryDate">วันที่</label><input class="field" id="entryDate" type="date" required></div></div>
+        <label class="field-label" for="entryCategory">หมวดหมู่</label><select class="field" id="entryCategory"></select>
+        <label class="field-label" for="entryNote">หมายเหตุ <span class="muted">(ไม่บังคับ)</span></label><textarea class="field" id="entryNote" rows="2" maxlength="180" placeholder="รายละเอียดเพิ่มเติม..."></textarea>
+        <div class="modal-actions"><button type="button" class="ghost-btn" id="cancelModal">ยกเลิก</button><button type="submit" class="primary-btn">บันทึกรายการ</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
