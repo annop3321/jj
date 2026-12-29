@@ -1,80 +1,730 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
-  <title>MY MONEY — Finance Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>STVC New Year Treats Mobile</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt / Noto Sans Thai for clean Thai typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF9F0',
+                        burgundy: {
+                            DEFAULT: '#7F1D1D',
+                            dark: '#5C1111',
+                            light: '#991B1B',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#B5952F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for smooth UX and no number input arrows */
+        body {
+            background-color: #F3ECE1;
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide numeric input spinners */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* Custom scrollbar for desktop preview */
+        .app-container {
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(127, 29, 29, 0.08);
+        }
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .animate-modal {
+            animation: fadeInScale 0.25s ease-out forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-4px); }
+            40%, 80% { transform: translateX(4px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+    </style>
 </head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">M</span><span>MY<span class="brand-blue">MONEY</span><small>PERSONAL FINANCE</small></span></a>
-      <div class="side-label">เมนูหลัก</div>
-      <a class="nav-item active" href="#overview"><span>▦</span> ภาพรวม</a>
-      <a class="nav-item" href="#transactions"><span>↕</span> รายการทั้งหมด</a>
-      <div class="sidebar-bottom">
-        <div class="tip-card"><div class="tip-icon">✦</div><b>จัดการเงินให้ดีขึ้น</b><p>บันทึกรายรับรายจ่ายเป็นประจำ เพื่อเห็นภาพการเงินของคุณชัดเจนขึ้น</p></div>
-        <div class="local-note"><span class="status-dot"></span> บันทึกข้อมูลในอุปกรณ์นี้</div>
-      </div>
-    </aside>
+<body class="overflow-x-hidden text-stone-800 antialiased">
 
-    <main class="main-content" id="overview">
-      <header class="topbar">
-        <div><div class="eyebrow">PERSONAL FINANCE</div><h1>ภาพรวมการเงิน</h1><p class="muted">จัดการเงินของคุณได้ง่าย ๆ ในที่เดียว</p></div>
-        <div class="top-actions"><span class="today" id="today"></span><button class="primary-btn" id="openModal"><span>＋</span> เพิ่มรายการ</button></div>
-      </header>
+    <!-- Mobile App Shell Container -->
+    <div class="app-container max-w-md mx-auto bg-cream overflow-x-hidden relative flex flex-col pb-10">
 
-      <section class="summary-grid">
-        <article class="summary-card balance-card"><div class="card-top"><span>ยอดเงินคงเหลือ</span><span class="icon-bubble">◈</span></div><div class="amount" id="balance">฿0.00</div><div class="card-foot"><span class="mini-pill">● ยอดสุทธิทั้งหมด</span><span class="muted small">THB</span></div><div class="glow"></div></article>
-        <article class="summary-card"><div class="card-top"><span>รายรับทั้งหมด</span><span class="icon-bubble green">↙</span></div><div class="amount green-text" id="income">฿0.00</div><div class="card-foot"><span class="muted small">รายรับที่บันทึกไว้</span><span class="trend green-text">＋ รับเข้า</span></div></article>
-        <article class="summary-card"><div class="card-top"><span>รายจ่ายทั้งหมด</span><span class="icon-bubble red">↗</span></div><div class="amount red-text" id="expense">฿0.00</div><div class="card-foot"><span class="muted small">รายจ่ายที่บันทึกไว้</span><span class="trend red-text">－ จ่ายออก</span></div></article>
-        <article class="summary-card"><div class="card-top"><span>รายการทั้งหมด</span><span class="icon-bubble purple">≡</span></div><div class="amount" id="count">0</div><div class="card-foot"><span class="muted small">จำนวนธุรกรรม</span><span class="trend">รายการ</span></div></article>
-      </section>
+        <!-- Sticky Festive Header -->
+        <header class="sticky top-0 z-30 bg-gradient-to-r from-burgundy-dark via-burgundy to-burgundy-light text-white shadow-md">
+            <div class="px-4 py-3.5 flex items-center justify-between border-b border-gold/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-xl shadow-inner shrink-0">
+                        🎄
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold tracking-wide leading-tight text-gold-light">STVC New Year Treats</h1>
+                        <p class="text-xs text-rose-100 font-light">สั่งจองเบเกอรี่เทศกาลปีใหม่ 2569</p>
+                    </div>
+                </div>
+                <div class="text-right shrink-0">
+                    <span class="inline-flex items-center gap-1 bg-gold/20 border border-gold/50 text-gold-light text-[11px] font-medium px-2.5 py-1 rounded-full">
+                        ✨ พรีออเดอร์
+                    </span>
+                </div>
+            </div>
+        </header>
 
-      <section class="content-grid">
-        <article class="panel chart-panel">
-          <div class="panel-heading"><div><h2>สรุปรายรับ-รายจ่าย</h2><p class="muted">เปรียบเทียบข้อมูลรายเดือน</p></div><select id="chartYear" aria-label="เลือกปี"></select></div>
-          <div class="chart-legend"><span><i class="legend-dot income-dot"></i> รายรับ</span><span><i class="legend-dot expense-dot"></i> รายจ่าย</span></div>
-          <div class="chart-wrap"><canvas id="financeChart" aria-label="กราฟรายรับและรายจ่ายรายเดือน"></canvas></div>
-        </article>
-        <article class="panel category-panel">
-          <div class="panel-heading"><div><h2>สัดส่วนรายจ่าย</h2><p class="muted">แยกตามหมวดหมู่</p></div><span class="period-tag">ทั้งหมด</span></div>
-          <div id="categoryList" class="category-list"><div class="empty-state">ยังไม่มีข้อมูลรายจ่าย</div></div>
-        </article>
-      </section>
+        <!-- Promo Banner -->
+        <div class="px-4 pt-4">
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-gold/50 rounded-2xl p-3.5 shadow-sm flex items-start gap-3">
+                <span class="text-2xl leading-none mt-0.5">🎁</span>
+                <div class="text-xs text-stone-700 leading-relaxed">
+                    <p class="font-semibold text-burgundy text-sm mb-0.5">โปรโมชันต้อนรับปีใหม่!</p>
+                    <p>• ยอดรวมตั้งแต่ <span class="font-semibold text-burgundy">500 บาท</span> รับส่วนลดทันที <span class="font-bold text-emerald-700">10%</span></p>
+                    <p>• หรือซื้อรวมครบ <span class="font-semibold text-burgundy">5 ชิ้นขึ้นไป</span> รับส่วนลด <span class="font-bold text-emerald-700">5%</span></p>
+                </div>
+            </div>
+        </div>
 
-      <section class="panel transactions-panel" id="transactions">
-        <div class="panel-heading transaction-heading"><div><h2>รายการล่าสุด</h2><p class="muted">ประวัติรายรับและรายจ่ายของคุณ</p></div><button class="ghost-btn" id="exportCsv">⇩ ส่งออก CSV</button></div>
-        <div class="filters"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ค้นหารายการ..."></label><select id="typeFilter"><option value="all">ทุกประเภท</option><option value="income">รายรับ</option><option value="expense">รายจ่าย</option></select><select id="monthFilter"><option value="all">ทุกเดือน</option></select></div>
-        <div class="table-wrap"><table><thead><tr><th>รายการ</th><th>หมวดหมู่</th><th>วันที่</th><th>ประเภท</th><th class="align-right">จำนวนเงิน</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table><div class="empty-state hidden" id="noResults">ไม่พบรายการที่ค้นหา</div></div>
-        <div class="table-footer"><span id="resultCount">แสดง 0 รายการ</span><button class="text-btn" id="clearFilters">ล้างตัวกรอง</button></div>
-      </section>
-      <footer>MY MONEY <span>•</span> จัดการการเงินอย่างมีระบบ</footer>
-    </main>
-  </div>
+        <!-- Global Error Banner (Hidden by default) -->
+        <div id="global-error-banner" class="hidden px-4 pt-3">
+            <div class="bg-red-50 border-l-4 border-red-600 text-red-800 px-3.5 py-2.5 rounded-r-xl shadow-sm flex items-center gap-2.5 text-sm">
+                <span class="text-lg shrink-0">⚠️</span>
+                <span id="global-error-text" class="font-medium leading-snug"></span>
+            </div>
+        </div>
 
-  <div class="modal-backdrop hidden" id="modalBackdrop">
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head"><div><div class="eyebrow">TRANSACTION</div><h2 id="modalTitle">เพิ่มรายการใหม่</h2></div><button class="close-btn" id="closeModal" aria-label="ปิด">×</button></div>
-      <form id="transactionForm">
-        <input type="hidden" id="editId">
-        <label class="field-label">ประเภทรายการ</label>
-        <div class="type-switch"><button type="button" class="type-option selected" data-type="expense">－ รายจ่าย</button><button type="button" class="type-option" data-type="income">＋ รายรับ</button></div>
-        <input type="hidden" id="entryType" value="expense">
-        <label class="field-label" for="entryTitle">ชื่อรายการ</label><input class="field" id="entryTitle" maxlength="70" placeholder="เช่น ค่าอาหาร, เงินเดือน" required>
-        <div class="form-row"><div><label class="field-label" for="entryAmount">จำนวนเงิน (บาท)</label><input class="field" id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div><label class="field-label" for="entryDate">วันที่</label><input class="field" id="entryDate" type="date" required></div></div>
-        <label class="field-label" for="entryCategory">หมวดหมู่</label><select class="field" id="entryCategory"></select>
-        <label class="field-label" for="entryNote">หมายเหตุ <span class="muted">(ไม่บังคับ)</span></label><textarea class="field" id="entryNote" rows="2" maxlength="180" placeholder="รายละเอียดเพิ่มเติม..."></textarea>
-        <div class="modal-actions"><button type="button" class="ghost-btn" id="cancelModal">ยกเลิก</button><button type="submit" class="primary-btn">บันทึกรายการ</button></div>
-      </form>
-    </section>
-  </div>
-  <div class="toast" id="toast"></div>
-  <script src="app.js"></script>
+        <!-- Main Content -->
+        <main class="px-4 pt-5 space-y-6 flex-1">
+
+            <!-- Product Catalog Section -->
+            <section aria-labelledby="catalog-heading">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 id="catalog-heading" class="text-base font-bold text-burgundy flex items-center gap-2">
+                        <span>🧁</span> รายการเบเกอรี่
+                    </h2>
+                    <span class="text-xs text-stone-500">เลือกจำนวนที่ต้องการ</span>
+                </div>
+
+                <!-- Product List Container (Rendered by JS) -->
+                <div id="product-list" class="space-y-3.5"></div>
+            </section>
+
+            <!-- Real-time Summary & Discount Progress Card -->
+            <section aria-labelledby="summary-heading" class="bg-white rounded-2xl p-4 shadow-md border border-gold/40 space-y-3.5">
+                <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
+                    <h2 id="summary-heading" class="text-base font-bold text-burgundy flex items-center gap-2">
+                        <span>🧾</span> สรุปยอดคำสั่งจอง
+                    </h2>
+                    <span id="total-qty-badge" class="text-xs font-medium bg-stone-100 text-stone-700 px-2.5 py-1 rounded-full">
+                        รวม 0 ชิ้น
+                    </span>
+                </div>
+
+                <!-- Discount Progress Bar -->
+                <div class="bg-amber-50/70 border border-gold/30 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span id="progress-label" class="font-medium text-stone-700">ขาดอีก 500 บาท รับส่วนลด 10%!</span>
+                        <span id="progress-percent" class="font-bold text-burgundy">0%</span>
+                    </div>
+                    <div class="w-full bg-stone-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="progress-bar" class="bg-gradient-to-r from-gold-dark via-gold to-amber-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Price Breakdown -->
+                <div class="space-y-2 text-sm pt-1">
+                    <div class="flex justify-between items-center text-stone-600">
+                        <span>ยอดรวมก่อนส่วนลด</span>
+                        <span id="subtotal-display" class="font-medium text-stone-800">0.00 บาท</span>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                            <span class="text-stone-600">ส่วนลดที่ได้รับ</span>
+                            <span id="discount-reason" class="text-[11px] text-emerald-700 font-medium hidden"></span>
+                        </div>
+                        <span id="discount-display" class="font-semibold text-emerald-700">-0.00 บาท</span>
+                    </div>
+
+                    <div class="border-t border-dashed border-stone-200 pt-2.5 flex justify-between items-baseline">
+                        <span class="text-base font-bold text-burgundy">ยอดชำระสุทธิ</span>
+                        <span id="net-total-display" class="text-2xl font-bold text-burgundy tracking-tight">0.00 <span class="text-sm font-medium">บาท</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customer Order Form Section -->
+            <section aria-labelledby="form-heading" class="bg-white rounded-2xl p-4 shadow-md border border-stone-200/80 space-y-4">
+                <h2 id="form-heading" class="text-base font-bold text-burgundy flex items-center gap-2 border-b border-stone-100 pb-2.5">
+                    <span>📝</span> ข้อมูลผู้สั่งจอง
+                </h2>
+
+                <form id="order-form" novalidate class="space-y-4">
+                    <!-- Customer Name -->
+                    <div>
+                        <label for="customer-name" class="block text-sm font-medium text-stone-700 mb-1">
+                            ชื่อ-นามสกุล ผู้สั่งจอง <span class="text-red-600">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="customer-name"
+                            name="customerName"
+                            placeholder="เช่น สมชาย ใจดี"
+                            class="w-full px-3.5 py-2.5 text-sm bg-cream/60 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-burgundy/40 focus:border-burgundy transition"
+                            required
+                        >
+                        <p id="name-error" class="hidden text-xs text-red-600 mt-1 font-medium">⚠️ กรุณากรอกชื่อ-นามสกุล ผู้สั่งจอง</p>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div>
+                        <label for="customer-phone" class="block text-sm font-medium text-stone-700 mb-1">
+                            เบอร์โทรศัพท์ติดต่อ <span class="text-red-600">*</span>
+                        </label>
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            name="customerPhone"
+                            placeholder="เช่น 081-234-5678"
+                            inputmode="tel"
+                            class="w-full px-3.5 py-2.5 text-sm bg-cream/60 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-burgundy/40 focus:border-burgundy transition"
+                            required
+                        >
+                        <p id="phone-error" class="hidden text-xs text-red-600 mt-1 font-medium">⚠️ กรุณากรอกเบอร์โทรศัพท์ติดต่อ</p>
+                    </div>
+
+                    <!-- Pickup Date Radio Buttons -->
+                    <div>
+                        <span class="block text-sm font-medium text-stone-700 mb-2">
+                            เลือกวันรับสินค้า <span class="text-red-600">*</span>
+                        </span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pickupDate" value="29 ธ.ค. 2569" class="peer sr-only" checked>
+                                <div class="text-center py-2.5 px-2 rounded-xl border border-stone-300 bg-cream/50 text-xs font-medium text-stone-700 peer-checked:bg-burgundy peer-checked:text-white peer-checked:border-burgundy peer-checked:shadow-sm transition">
+                                    29 ธ.ค.
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pickupDate" value="30 ธ.ค. 2569" class="peer sr-only">
+                                <div class="text-center py-2.5 px-2 rounded-xl border border-stone-300 bg-cream/50 text-xs font-medium text-stone-700 peer-checked:bg-burgundy peer-checked:text-white peer-checked:border-burgundy peer-checked:shadow-sm transition">
+                                    30 ธ.ค.
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pickupDate" value="31 ธ.ค. 2569" class="peer sr-only">
+                                <div class="text-center py-2.5 px-2 rounded-xl border border-stone-300 bg-cream/50 text-xs font-medium text-stone-700 peer-checked:bg-burgundy peer-checked:text-white peer-checked:border-burgundy peer-checked:shadow-sm transition">
+                                    31 ธ.ค.
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button
+                        type="submit"
+                        id="submit-btn"
+                        class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-burgundy-dark via-burgundy to-burgundy-light text-white font-bold text-base shadow-lg hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2 border border-gold/40"
+                    >
+                        <span>ยืนยันคำสั่งจอง</span>
+                        <span>🎉</span>
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-8 px-4 text-center text-[11px] text-stone-500">
+            <p>© 2026 STVC New Year Treats • แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล / เบเกอรี่</p>
+        </footer>
+    </div>
+
+    <!-- Confirmation Receipt Modal -->
+    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="animate-modal bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden border border-gold/50 max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-burgundy-dark via-burgundy to-burgundy-light text-white px-5 py-4 text-center relative">
+                <div class="w-12 h-12 mx-auto bg-gold/20 border-2 border-gold rounded-full flex items-center justify-center text-2xl mb-2">
+                    ✅
+                </div>
+                <h3 class="text-lg font-bold text-gold-light">รับคำสั่งจองเรียบร้อยแล้ว</h3>
+                <p class="text-xs text-rose-100">ขอบคุณที่อุดหนุน STVC New Year Treats</p>
+            </div>
+
+            <!-- Modal Body (Scrollable Receipt) -->
+            <div class="p-5 overflow-y-auto space-y-4 text-sm bg-cream/40">
+                <div class="bg-white rounded-xl p-3 border border-stone-200 space-y-1.5 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-stone-500">เลขที่คำสั่งจอง:</span>
+                        <span id="receipt-order-id" class="font-bold text-burgundy">STVC-0000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-stone-500">ผู้สั่งจอง:</span>
+                        <span id="receipt-name" class="font-semibold text-stone-800">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-stone-500">เบอร์ติดต่อ:</span>
+                        <span id="receipt-phone" class="font-medium text-stone-800">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-stone-500">วันรับสินค้า:</span>
+                        <span id="receipt-date" class="font-semibold text-emerald-700">-</span>
+                    </div>
+                </div>
+
+                <!-- Ordered Items -->
+                <div>
+                    <h4 class="text-xs font-bold text-stone-600 mb-2">รายการสินค้าที่สั่งจอง</h4>
+                    <div id="receipt-items" class="bg-white rounded-xl p-3 border border-stone-200 space-y-2 text-xs"></div>
+                </div>
+
+                <!-- Receipt Totals -->
+                <div class="bg-white rounded-xl p-3 border border-gold/40 space-y-1.5 text-xs">
+                    <div class="flex justify-between text-stone-600">
+                        <span>ยอดรวมก่อนส่วนลด</span>
+                        <span id="receipt-subtotal">0.00 บาท</span>
+                    </div>
+                    <div class="flex justify-between text-emerald-700 font-medium">
+                        <span id="receipt-discount-label">ส่วนลดที่ได้รับ</span>
+                        <span id="receipt-discount">-0.00 บาท</span>
+                    </div>
+                    <div class="border-t border-dashed border-stone-200 pt-2 flex justify-between items-baseline text-sm font-bold text-burgundy">
+                        <span>ยอดชำระสุทธิ</span>
+                        <span id="receipt-net-total" class="text-lg">0.00 บาท</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-white border-t border-stone-100">
+                <button
+                    type="button"
+                    id="close-modal-btn"
+                    class="w-full py-3 rounded-xl bg-burgundy text-white font-semibold text-sm hover:bg-burgundy-dark active:scale-[0.98] transition"
+                >
+                    ปิด / สั่งเพิ่ม
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        /**
+         * Product catalog data for STVC New Year Treats Mobile.
+         */
+        const PRODUCTS = [
+            {
+                id: 'butter-cake',
+                name: 'เค้กเนยสดปีใหม่',
+                unit: 'กล่อง',
+                price: 250,
+                emoji: '🍰',
+                description: 'เนื้อนุ่มชุ่มเนยแท้ หอมกรุ่น บรรจุกล่องเทศกาลสุดหรู',
+                qty: 0
+            },
+            {
+                id: 'butter-cookies',
+                name: 'คุกกี้เนยสดกล่องของขวัญ',
+                unit: 'กล่อง',
+                price: 180,
+                emoji: '🍪',
+                description: 'กรอบละมุน หวานกำลังดี เหมาะสำหรับมอบเป็นของขวัญปีใหม่',
+                qty: 0
+            },
+            {
+                id: 'brownie-set',
+                name: 'บราวนี่ฟัดจ์เซ็ต 6 ชิ้น',
+                unit: 'เซ็ต',
+                price: 220,
+                emoji: '🍫',
+                description: 'ดาร์กช็อกโกแลตเข้มข้น หน้าฟิล์มสวย เหนียวนุ่มกำลังดี',
+                qty: 0
+            },
+            {
+                id: 'fruit-cake',
+                name: 'ฟรุตเค้กมินิพรีเมียม',
+                unit: 'ชิ้น',
+                price: 150,
+                emoji: '🧁',
+                description: 'อัดแน่นด้วยผลไม้เชื่อมเกรดพรีเมียม หอมกลิ่นเครื่องเทศอ่อนๆ',
+                qty: 0
+            }
+        ];
+
+        // Constants for discount conditional logic
+        const DISCOUNT_TIER_1_AMOUNT = 500;
+        const DISCOUNT_TIER_1_RATE = 0.10; // 10%
+        const DISCOUNT_TIER_2_QTY = 5;
+        const DISCOUNT_TIER_2_RATE = 0.05; // 5%
+
+        // Helper: format currency to Thai style
+        function formatMoney(amount) {
+            return Number(amount).toLocaleString('th-TH', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // Helper: hide/show global error banner
+        function showGlobalError(message) {
+            const banner = document.getElementById('global-error-banner');
+            const textEl = document.getElementById('global-error-text');
+            textEl.textContent = message;
+            banner.classList.remove('hidden');
+            banner.classList.remove('animate-shake');
+            void banner.offsetWidth; // trigger reflow for animation
+            banner.classList.add('animate-shake');
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideGlobalError() {
+            const banner = document.getElementById('global-error-banner');
+            banner.classList.add('hidden');
+        }
+
+        /**
+         * Render product catalog cards inside #product-list.
+         */
+        function renderProducts() {
+            const container = document.getElementById('product-list');
+            container.innerHTML = '';
+
+            PRODUCTS.forEach((product) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200/80 transition hover:border-gold/60';
+                card.innerHTML = `
+                    <div class="flex gap-3">
+                        <!-- Emoji Visual -->
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-100 border border-gold/30 flex items-center justify-center text-3xl shrink-0 shadow-inner">
+                            ${product.emoji}
+                        </div>
+
+                        <!-- Product Info -->
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-sm font-bold text-stone-800 leading-snug">${product.name}</h3>
+                            <p class="text-[11px] text-stone-500 mt-0.5 leading-relaxed">${product.description}</p>
+                            <p class="text-sm font-bold text-burgundy mt-1.5">
+                                ${product.price.toLocaleString('th-TH')} <span class="text-xs font-normal text-stone-600">บาท/${product.unit}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Control Row -->
+                    <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between">
+                        <span class="text-xs text-stone-500">จำนวน (${product.unit})</span>
+                        <div class="flex items-center gap-2">
+                            <button
+                                type="button"
+                                onclick="adjustQty('${product.id}', -1)"
+                                aria-label="ลดจำนวน ${product.name}"
+                                class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 active:scale-95 text-burgundy font-bold text-lg flex items-center justify-center border border-stone-300 transition"
+                            >−</button>
+
+                            <input
+                                type="number"
+                                id="qty-${product.id}"
+                                value="${product.qty}"
+                                min="0"
+                                step="1"
+                                inputmode="numeric"
+                                oninput="handleManualQtyInput('${product.id}', this)"
+                                aria-label="จำนวน ${product.name}"
+                                class="w-14 h-9 text-center text-sm font-bold text-stone-800 bg-cream border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-burgundy/40 focus:border-burgundy transition"
+                            >
+
+                            <button
+                                type="button"
+                                onclick="adjustQty('${product.id}', 1)"
+                                aria-label="เพิ่มจำนวน ${product.name}"
+                                class="w-9 h-9 rounded-xl bg-burgundy hover:bg-burgundy-dark active:scale-95 text-white font-bold text-lg flex items-center justify-center shadow-sm transition"
+                            >+</button>
+                        </div>
+                    </div>
+
+                    <!-- Inline Validation Warning -->
+                    <p id="warn-${product.id}" class="hidden text-[11px] text-red-600 font-medium mt-2 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5">
+                        ⚠️ กรุณากรอกจำนวนเป็นตัวเลขที่มากกว่าหรือเท่ากับ 0
+                    </p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /**
+         * Increment or decrement product quantity via buttons.
+         */
+        function adjustQty(productId, delta) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const nextQty = product.qty + delta;
+            const inputEl = document.getElementById(`qty-${productId}`);
+            const warnEl = document.getElementById(`warn-${productId}`);
+
+            if (nextQty < 0) {
+                product.qty = 0;
+                inputEl.value = 0;
+                warnEl.classList.remove('hidden');
+                inputEl.classList.add('border-red-500', 'bg-red-50');
+            } else {
+                product.qty = nextQty;
+                inputEl.value = nextQty;
+                warnEl.classList.add('hidden');
+                inputEl.classList.remove('border-red-500', 'bg-red-50');
+            }
+
+            if (getTotals().totalQty > 0) {
+                hideGlobalError();
+            }
+            updateSummaryUI();
+        }
+
+        /**
+         * Handle manual typing in the quantity numeric input with real-time validation.
+         */
+        function handleManualQtyInput(productId, inputEl) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const warnEl = document.getElementById(`warn-${productId}`);
+            if (!product) return;
+
+            const rawValue = inputEl.value.trim();
+
+            // Allow empty temporarily or catch invalid/negative input
+            if (rawValue === '') {
+                product.qty = 0;
+                warnEl.classList.remove('hidden');
+                inputEl.classList.add('border-red-500', 'bg-red-50');
+                updateSummaryUI();
+                return;
+            }
+
+            const parsed = Number(rawValue);
+
+            if (isNaN(parsed) || !Number.isInteger(parsed) || parsed < 0) {
+                warnEl.classList.remove('hidden');
+                inputEl.classList.add('border-red-500', 'bg-red-50');
+                product.qty = 0;
+                inputEl.value = 0;
+            } else {
+                warnEl.classList.add('hidden');
+                inputEl.classList.remove('border-red-500', 'bg-red-50');
+                product.qty = parsed;
+            }
+
+            if (getTotals().totalQty > 0) {
+                hideGlobalError();
+            }
+            updateSummaryUI();
+        }
+
+        /**
+         * Calculate subtotal, total quantity, discount using conditional logic, and net total.
+         */
+        function getTotals() {
+            let subtotal = 0;
+            let totalQty = 0;
+
+            PRODUCTS.forEach(p => {
+                subtotal += p.qty * p.price;
+                totalQty += p.qty;
+            });
+
+            let discountAmount = 0;
+            let discountReason = '';
+
+            // Conditional Logic for Discount Calculation
+            if (subtotal >= DISCOUNT_TIER_1_AMOUNT) {
+                discountAmount = subtotal * DISCOUNT_TIER_1_RATE;
+                discountReason = 'ส่วนลด 10% (ยอดครบ 500 บาท)';
+            } else if (totalQty >= DISCOUNT_TIER_2_QTY) {
+                discountAmount = subtotal * DISCOUNT_TIER_2_RATE;
+                discountReason = 'ส่วนลด 5% (ซื้อครบ 5 ชิ้น)';
+            } else {
+                discountAmount = 0;
+                discountReason = '';
+            }
+
+            const netTotal = Math.max(0, subtotal - discountAmount);
+
+            return {
+                subtotal,
+                totalQty,
+                discountAmount,
+                discountReason,
+                netTotal
+            };
+        }
+
+        /**
+         * Update the real-time summary card and discount progress bar.
+         */
+        function updateSummaryUI() {
+            const { subtotal, totalQty, discountAmount, discountReason, netTotal } = getTotals();
+
+            document.getElementById('total-qty-badge').textContent = `รวม ${totalQty} ชิ้น`;
+            document.getElementById('subtotal-display').textContent = `${formatMoney(subtotal)} บาท`;
+            document.getElementById('discount-display').textContent = `-${formatMoney(discountAmount)} บาท`;
+            document.getElementById('net-total-display').innerHTML = `${formatMoney(netTotal)} <span class="text-sm font-medium">บาท</span>`;
+
+            const discountReasonEl = document.getElementById('discount-reason');
+            if (discountReason) {
+                discountReasonEl.textContent = discountReason;
+                discountReasonEl.classList.remove('hidden');
+            } else {
+                discountReasonEl.classList.add('hidden');
+            }
+
+            // Update Progress Bar towards 500 THB (10% discount)
+            const progressBar = document.getElementById('progress-bar');
+            const progressLabel = document.getElementById('progress-label');
+            const progressPercent = document.getElementById('progress-percent');
+
+            const percent = Math.min(100, Math.round((subtotal / DISCOUNT_TIER_1_AMOUNT) * 100));
+            progressBar.style.width = `${percent}%`;
+            progressPercent.textContent = `${percent}%`;
+
+            if (subtotal >= DISCOUNT_TIER_1_AMOUNT) {
+                progressLabel.textContent = '🎉 ยินดีด้วย! คุณได้รับส่วนลด 10% แล้ว';
+                progressLabel.className = 'font-bold text-emerald-700';
+                progressBar.className = 'bg-gradient-to-r from-emerald-500 to-teal-500 h-2.5 rounded-full transition-all duration-300';
+            } else {
+                const remaining = DISCOUNT_TIER_1_AMOUNT - subtotal;
+                progressLabel.textContent = `ขาดอีก ${remaining.toLocaleString('th-TH')} บาท รับส่วนลด 10%!`;
+                progressLabel.className = 'font-medium text-stone-700';
+                progressBar.className = 'bg-gradient-to-r from-gold-dark via-gold to-amber-400 h-2.5 rounded-full transition-all duration-300';
+            }
+        }
+
+        /**
+         * Handle order form submission & validation.
+         */
+        document.getElementById('order-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            hideGlobalError();
+
+            const totals = getTotals();
+            const nameInput = document.getElementById('customer-name');
+            const phoneInput = document.getElementById('customer-phone');
+            const nameError = document.getElementById('name-error');
+            const phoneError = document.getElementById('phone-error');
+            const selectedDateEl = document.querySelector('input[name="pickupDate"]:checked');
+
+            let isValid = true;
+
+            // Validate total quantity > 0
+            if (totals.totalQty === 0) {
+                showGlobalError('กรุณาเลือกสินค้าอย่างน้อย 1 รายการ (จำนวนต้องมากกว่า 0)');
+                return;
+            }
+
+            // Validate customer name
+            if (!nameInput.value.trim()) {
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                nameError.classList.add('hidden');
+                nameInput.classList.remove('border-red-500');
+            }
+
+            // Validate phone number
+            if (!phoneInput.value.trim()) {
+                phoneError.classList.remove('hidden');
+                phoneInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                phoneError.classList.add('hidden');
+                phoneInput.classList.remove('border-red-500');
+            }
+
+            if (!isValid) return;
+
+            // Generate random Order ID: STVC-xxxx
+            const randomId = Math.floor(1000 + Math.random() * 9000);
+            const orderId = `STVC-${randomId}`;
+
+            // Populate receipt modal
+            document.getElementById('receipt-order-id').textContent = orderId;
+            document.getElementById('receipt-name').textContent = nameInput.value.trim();
+            document.getElementById('receipt-phone').textContent = phoneInput.value.trim();
+            document.getElementById('receipt-date').textContent = selectedDateEl ? selectedDateEl.value : '-';
+
+            const itemsContainer = document.getElementById('receipt-items');
+            itemsContainer.innerHTML = '';
+            PRODUCTS.filter(p => p.qty > 0).forEach(p => {
+                const lineTotal = p.qty * p.price;
+                const row = document.createElement('div');
+                row.className = 'flex justify-between items-start gap-2';
+                row.innerHTML = `
+                    <span class="text-stone-700">${p.emoji} ${p.name} <span class="text-stone-400">× ${p.qty}</span></span>
+                    <span class="font-medium text-stone-800 shrink-0">${formatMoney(lineTotal)} บาท</span>
+                `;
+                itemsContainer.appendChild(row);
+            });
+
+            document.getElementById('receipt-subtotal').textContent = `${formatMoney(totals.subtotal)} บาท`;
+            document.getElementById('receipt-discount-label').textContent = totals.discountReason
+                ? totals.discountReason
+                : 'ส่วนลดที่ได้รับ';
+            document.getElementById('receipt-discount').textContent = `-${formatMoney(totals.discountAmount)} บาท`;
+            document.getElementById('receipt-net-total').textContent = `${formatMoney(totals.netTotal)} บาท`;
+
+            // Show modal
+            document.getElementById('receipt-modal').classList.remove('hidden');
+        });
+
+        /**
+         * Close receipt modal and reset form for a new order.
+         */
+        document.getElementById('close-modal-btn').addEventListener('click', function () {
+            document.getElementById('receipt-modal').classList.add('hidden');
+            // Reset quantities
+            PRODUCTS.forEach(p => {
+                p.qty = 0;
+            });
+            renderProducts();
+            updateSummaryUI();
+            document.getElementById('order-form').reset();
+            hideGlobalError();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initial render on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateSummaryUI();
+        });
+    </script>
 </body>
 </html>
